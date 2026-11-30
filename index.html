@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#071c1b">
+  <meta name="description" content="Conheça sua nova companheira de hidratação.">
+  <title>HIDRA — Sua água, no seu ritmo.</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+    :root{--bg:#071c1b;--panel:#102a27;--mint:#b8f28b;--cream:#f4f1e8;--muted:#a8b9af;--line:rgba(244,241,232,.14)}
+    *{box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0;background:var(--bg);color:var(--cream);font-family:"DM Sans",sans-serif}
+    a{color:inherit;text-decoration:none} button{font:inherit;cursor:pointer}
+    .wrap{width:min(1160px,calc(100% - 40px));margin:auto}
+    nav{height:78px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+    .logo{font:800 23px Manrope,sans-serif;letter-spacing:.16em}.logo span{color:var(--mint)}
+    .navlinks{display:flex;gap:30px;color:var(--muted);font-size:14px}.navlinks a:hover{color:var(--mint)}
+    .nav-cta,.btn{border:0;border-radius:999px;background:var(--mint);color:#10231d;padding:14px 22px;font-weight:700;transition:.2s}
+    .nav-cta:hover,.btn:hover{transform:translateY(-2px);box-shadow:0 10px 30px #b8f28b30}
+    .hero{min-height:660px;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:30px;padding:70px 0 80px}
+    .eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--mint);font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+    .dot{width:7px;height:7px;background:var(--mint);border-radius:50%;box-shadow:0 0 15px var(--mint)}
+    h1,h2,h3,p{margin-top:0} h1{font:800 clamp(46px,6vw,78px)/1.03 Manrope,sans-serif;letter-spacing:-.06em;margin:22px 0}
+    h1 em{font-style:normal;color:var(--mint)} .lead{max-width:480px;color:var(--muted);font-size:17px;line-height:1.8}
+    .hero-actions{display:flex;align-items:center;gap:22px;margin-top:32px}.text-link{font-size:14px;color:var(--cream);border-bottom:1px solid var(--mint);padding-bottom:5px}
+    .proof{display:flex;gap:25px;margin-top:55px;color:var(--muted);font-size:12px}.proof strong{display:block;color:var(--cream);font:700 19px Manrope;margin-bottom:4px}
+    .visual{height:510px;position:relative;display:grid;place-items:center;isolation:isolate}
+    .orb{position:absolute;width:390px;height:390px;border-radius:50%;background:radial-gradient(circle,#b8f28b28,transparent 68%);z-index:-1}
+    .ring{position:absolute;width:430px;height:430px;border:1px solid #b8f28b25;border-radius:50%}
+    .bottle{position:relative;width:170px;height:365px;border-radius:42px 42px 35px 35px;background:linear-gradient(105deg,#b5e88d 0%,#e1ffc0 20%,#8fc76d 48%,#5e9656 100%);box-shadow:inset 12px 0 18px #ffffff45,inset -14px 0 22px #173f2c66,25px 35px 55px #0008;transform:rotate(-9deg);animation:float 5s ease-in-out infinite}
+    .bottle:before{content:"";position:absolute;width:92px;height:43px;left:39px;top:-35px;border-radius:12px 12px 5px 5px;background:linear-gradient(90deg,#436c45,#b8e88b,#416b42);box-shadow:inset 0 5px 8px #ffffff40}
+    .bottle:after{content:"";position:absolute;left:13px;top:70px;width:12px;height:210px;border-radius:20px;background:#ffffff38;filter:blur(2px)}
+    .bottle-label{position:absolute;top:145px;left:0;width:100%;text-align:center;color:#173a28;font:800 20px Manrope;letter-spacing:.18em}
+    .bottle-label small{display:block;font:600 8px "DM Sans";letter-spacing:.28em;margin-top:5px}
+    .float-card{position:absolute;background:#17332d;border:1px solid var(--line);padding:14px 17px;border-radius:16px;box-shadow:0 15px 35px #0004;font-size:12px;color:var(--muted)}
+    .float-card strong{display:block;color:var(--cream);font-size:14px;margin-top:4px}.fc1{top:80px;right:0}.fc2{bottom:70px;left:0}
+    @keyframes float{0%,100%{transform:translateY(0) rotate(-9deg)}50%{transform:translateY(-16px) rotate(-6deg)}}
+    .ticker{border-block:1px solid var(--line);padding:18px 0;overflow:hidden;color:var(--mint);font:700 12px Manrope;letter-spacing:.18em;text-align:center}
+    .ticker span{padding:0 25px}
+    section{padding:100px 0}.section-head{text-align:center;max-width:650px;margin:0 auto 48px}.section-head h2{font:800 clamp(34px,4vw,50px)/1.1 Manrope;letter-spacing:-.045em;margin:16px 0}.section-head p{color:var(--muted);line-height:1.7}
+    .features{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.feature{padding:28px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(145deg,#102a27,#0a211f);min-height:190px}
+    .feature-icon{width:42px;height:42px;border-radius:13px;background:#b8f28b18;color:var(--mint);display:grid;place-items:center;font-size:20px;margin-bottom:22px}.feature h3{font:700 18px Manrope;margin-bottom:9px}.feature p{font-size:14px;color:var(--muted);line-height:1.7;margin:0}
+    .product{background:#0c2421;border-block:1px solid var(--line)}.product-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+    .product-art{min-height:480px;border-radius:28px;background:radial-gradient(circle at 50% 45%,#b8f28b26,transparent 58%),#102a27;display:grid;place-items:center;overflow:hidden}
+    .product-art .bottle{transform:scale(1.08) rotate(7deg);animation:none}
+    .product-copy h2{font:800 clamp(35px,4vw,52px)/1.08 Manrope;letter-spacing:-.05em;margin:16px 0}
+    .product-copy>p{color:var(--muted);line-height:1.8}
+    .price{font:800 34px Manrope;margin:22px 0 5px}.old-price{color:var(--muted);font-size:13px;text-decoration:line-through}
+    .choice-label{font-size:12px;color:var(--muted);margin:25px 0 12px}.swatches{display:flex;gap:10px}.swatch{width:34px;height:34px;border-radius:50%;border:2px solid transparent;outline:1px solid transparent}.swatch.active{outline-color:var(--mint);border:3px solid #102a27}.swatch[data-color="green"]{background:#9ed77a}.swatch[data-color="black"]{background:#303a38}.swatch[data-color="blue"]{background:#779bb5}
+    .buy-row{display:flex;gap:12px;margin-top:25px}.quantity{display:flex;align-items:center;border:1px solid var(--line);border-radius:999px;padding:0 13px;gap:17px}.quantity button{background:none;border:0;color:var(--cream);font-size:20px}.quantity span{min-width:12px;text-align:center}
+    .buy-row .btn{flex:1}.cart-note{font-size:12px;color:var(--muted);margin-top:14px}
+    .reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.review{border:1px solid var(--line);border-radius:20px;padding:24px;background:#0b2421}.stars{color:var(--mint);letter-spacing:3px;margin-bottom:14px}.review p{color:var(--muted);font-size:14px;line-height:1.7}.review strong{font-size:13px}
+    .faq{max-width:780px;margin:auto}.faq details{border-bottom:1px solid var(--line);padding:20px 0}.faq summary{cursor:pointer;font-weight:700;list-style:none;display:flex;justify-content:space-between}.faq summary:after{content:"+";color:var(--mint);font-size:20px}.faq details[open] summary:after{content:"−"}.faq details p{color:var(--muted);line-height:1.7;font-size:14px;margin:15px 0 0}
+    .final-cta{padding:70px 30px;text-align:center;border-radius:28px;background:linear-gradient(120deg,#b8f28b,#d9ffb9);color:#10231d}.final-cta h2{font:800 clamp(34px,5vw,55px)/1.08 Manrope;letter-spacing:-.05em;margin:14px auto;max-width:650px}.final-cta p{color:#31513b}.final-cta .btn{background:#102a27;color:var(--cream)}
+    footer{padding:35px 0;color:var(--muted);font-size:12px;border-top:1px solid var(--line);margin-top:80px}.footer-row{display:flex;justify-content:space-between;gap:20px}
+    .toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,120px);opacity:0;background:var(--mint);color:#10231d;padding:14px 22px;border-radius:999px;font-weight:700;font-size:13px;transition:.35s;z-index:5;box-shadow:0 10px 30px #0005}.toast.show{transform:translate(-50%,0);opacity:1}
+    @media(max-width:760px){.wrap{width:min(100% - 32px,560px)}.navlinks{display:none}.hero{grid-template-columns:1fr;padding:55px 0 35px;text-align:center}.hero .lead{margin:auto}.hero-actions,.proof{justify-content:center}.proof{margin-top:35px}.visual{height:410px}.orb{width:310px;height:310px}.ring{width:340px;height:340px}.bottle{transform:scale(.86) rotate(-9deg)}.fc1{right:0;top:35px}.fc2{left:0;bottom:35px}section{padding:75px 0}.features,.reviews{grid-template-columns:1fr}.product-grid{grid-template-columns:1fr;gap:35px}.product-art{min-height:390px}.product-copy{text-align:center}.swatches{justify-content:center}.buy-row{max-width:420px;margin:25px auto 0}.footer-row{flex-direction:column;text-align:center}}
+  </style>
+</head>
+<body>
+  <header class="wrap">
+    <nav>
+      <a class="logo" href="#">HIDRA<span>.</span></a>
+      <div class="navlinks"><a href="#beneficios">Benefícios</a><a href="#produto">Produto</a><a href="#duvidas">Dúvidas</a></div>
+      <a class="nav-cta" href="#produto">Quero a minha ↗</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="wrap hero">
+      <div>
+        <div class="eyebrow"><span class="dot"></span> Hidratação com estilo</div>
+        <h1>Sua rotina.<br>Sua água.<br><em>Seu ritmo.</em></h1>
+        <p class="lead">Uma garrafa feita para acompanhar seus dias — no trabalho, na academia ou onde a vida acontecer.</p>
+        <div class="hero-actions"><a class="btn" href="#produto">Conhecer a garrafa ↗</a><a class="text-link" href="#beneficios">Descobrir benefícios</a></div>
+        <div class="proof"><div><strong>01</strong> Leve com você</div><div><strong>02</strong> Reutilize sempre</div><div><strong>03</strong> Hidrate-se melhor</div></div>
+      </div>
+      <div class="visual" aria-label="Ilustração de uma garrafa verde">
+        <div class="orb"></div><div class="ring"></div>
+        <div class="bottle"><div class="bottle-label">HIDRA<small>DRINK BETTER</small></div></div>
+        <div class="float-card fc1">SEU DIA, MAIS LEVE<strong>Hidratação por perto</strong></div>
+        <div class="float-card fc2">UM HÁBITO SIMPLES<strong>Leve para todo lugar</strong></div>
+      </div>
+    </div>
+
+    <div class="ticker"><span>HIDRATE-SE</span> ✳ <span>REUTILIZE</span> ✳ <span>VÁ MAIS LONGE</span> ✳ <span>HIDRATE-SE</span></div>
+
+    <section class="wrap" id="beneficios">
+      <div class="section-head"><div class="eyebrow">Pequena mudança, grande hábito</div><h2>Água sempre por perto.</h2><p>Deixe sua garrafa fazer parte da rotina. Menos complicação para lembrar de beber água e mais praticidade para o seu dia.</p></div>
+      <div class="features">
+        <article class="feature"><div class="feature-icon">↗</div><h3>Vai com você</h3><p>Uma companheira para levar ao trabalho, aos estudos, à academia e aos passeios.</p></article>
+        <article class="feature"><div class="feature-icon">♻</div><h3>Reutilizável</h3><p>Abasteça, use e repita. Um jeito prático de reduzir o uso de garrafas descartáveis.</p></article>
+        <article class="feature"><div class="feature-icon">✦</div><h3>Seu estilo</h3><p>Um visual minimalista que combina com diferentes momentos da sua rotina.</p></article>
+      </div>
+    </section>
+
+    <section class="product" id="produto">
+      <div class="wrap product-grid">
+        <div class="product-art"><div class="bottle"><div class="bottle-label">HIDRA<small>DRINK BETTER</small></div></div></div>
+        <div class="product-copy">
+          <div class="eyebrow"><span class="dot"></span> Conheça sua nova companheira</div>
+          <h2>O hábito que<br>vai com você.</h2>
+          <p>Uma garrafa para deixar a hidratação mais presente no seu dia. Escolha sua cor e leve a sua para onde quiser.</p>
+          <div class="price">R$ 79,90</div><div class="old-price">R$ 99,90</div>
+          <div class="choice-label">ESCOLHA SUA COR</div>
+          <div class="swatches">
+            <button class="swatch active" data-color="green" aria-label="Verde" title="Verde"></button>
+            <button class="swatch" data-color="black" aria-label="Preto" title="Preto"></button>
+            <button class="swatch" data-color="blue" aria-label="Azul" title="Azul"></button>
+          </div>
+          <div class="buy-row">
+            <div class="quantity"><button id="minus" aria-label="Diminuir quantidade">−</button><span id="qty">1</span><button id="plus" aria-label="Aumentar quantidade">+</button></div>
+            <button class="btn" id="buy">Quero comprar agora ↗</button>
+          </div>
+          <div class="cart-note">🔒 Compra demonstrativa — configure seu checkout antes de anunciar.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap">
+      <div class="section-head"><div class="eyebrow">Quem escolhe, recomenda</div><h2>Uma rotina mais prática.</h2><p>Espaço reservado para avaliações reais de quem já comprou.</p></div>
+      <div class="reviews">
+        <article class="review"><div class="stars">★★★★★</div><p>“Gostei de ter uma garrafa sempre comigo. Estou usando todos os dias!”</p><strong>Cliente — avaliação de exemplo</strong></article>
+        <article class="review"><div class="stars">★★★★★</div><p>“O visual é bonito e combina com minha rotina de trabalho.”</p><strong>Cliente — avaliação de exemplo</strong></article>
+        <article class="review"><div class="stars">★★★★★</div><p>“Prática para levar na mochila e deixar na mesa.”</p><strong>Cliente — avaliação de exemplo</strong></article>
+      </div>
+    </section>
+
+    <section class="wrap" id="duvidas">
+      <div class="section-head"><div class="eyebrow">Perguntas frequentes</div><h2>Ficou com alguma dúvida?</h2></div>
+      <div class="faq">
+        <details><summary>Qual é a capacidade da garrafa?</summary><p>Insira aqui a capacidade exata do seu produto, por exemplo: 500 ml ou 750 ml.</p></details>
+        <details><summary>De qual material ela é feita?</summary><p>Informe aqui o material e os cuidados recomendados pelo fabricante.</p></details>
+        <details><summary>Quanto tempo demora a entrega?</summary><p>Adicione aqui seu prazo de postagem e estimativa de entrega por região.</p></details>
+        <details><summary>Como faço para comprar?</summary><p>Clique no botão de compra. Depois de configurar seu checkout, o botão levará o cliente para finalizar o pedido.</p></details>
+      </div>
+    </section>
+
+    <section class="wrap">
+      <div class="final-cta"><div class="eyebrow" style="color:#31513b">Comece pelo próximo gole</div><h2>Leve sua hidratação para o próximo nível.</h2><p>Escolha sua cor favorita e faça da água parte dos seus planos.</p><a class="btn" href="#produto">Escolher minha garrafa ↗</a></div>
+    </section>
+  </main>
+
+  <footer><div class="wrap footer-row"><a class="logo" href="#">HIDRA<span>.</span></a><span>© 2026 HIDRA. Substitua pelos dados reais da sua loja.</span><span>Instagram · Atendimento</span></div></footer>
+  <div class="toast" id="toast">Seleção adicionada! Configure o checkout para vender.</div>
+  <script>
+    let quantity = 1;
+    const qty = document.getElementById('qty');
+    document.getElementById('minus').addEventListener('click', () => { quantity = Math.max(1, quantity - 1); qty.textContent = quantity; });
+    document.getElementById('plus').addEventListener('click', () => { quantity = Math.min(20, quantity + 1); qty.textContent = quantity; });
+    document.querySelectorAll('.swatch').forEach(button => button.addEventListener('click', () => {
+      document.querySelectorAll('.swatch').forEach(item => item.classList.remove('active'));
+      button.classList.add('active');
+      const bottle = document.querySelectorAll('.bottle');
+      const gradients = {
+        green: 'linear-gradient(105deg,#b5e88d 0%,#e1ffc0 20%,#8fc76d 48%,#5e9656 100%)',
+        black: 'linear-gradient(105deg,#303a38 0%,#87918d 20%,#414b47 48%,#202a27 100%)',
+        blue: 'linear-gradient(105deg,#779bb5 0%,#c3e0f2 20%,#6d9bb9 48%,#3c617b 100%)'
+      };
+      bottle.forEach(item => item.style.background = gradients[button.dataset.color]);
+    }));
+    document.getElementById('buy').addEventListener('click', () => {
+      const toast = document.getElementById('toast');
+      toast.textContent = `${quantity} unidade(s) selecionada(s)! Configure seu checkout para concluir a compra.`;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2800);
+    });
+  </script>
+</body>
+</html>
